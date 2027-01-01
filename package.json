@@ -1,6 +1,6 @@
 {
   "name": "citetrust-trust-scanner",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Score a company's public trust-readiness signals out of 12: trust center, SOC 2, ISO 27001, subprocessors, DPA, GDPR, CCPA, AI data use, retention, breach notification, security.txt and data residency.",
   "type": "module",
   "bin": {

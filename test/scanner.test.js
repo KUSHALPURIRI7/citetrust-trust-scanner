@@ -129,7 +129,7 @@ test("uses the declared User-Agent and only GET requests", async () => {
   assert.ok(h.length > 3);
   assert.ok(h.every((x) => x.method === "GET"));
   assert.ok(h.every((x) => x.ua === USER_AGENT));
-  assert.equal(USER_AGENT, "CiteTrustTrustScanner/0.1 (+https://github.com/KUSHALPURIRI7/citetrust-trust-scanner)");
+  assert.equal(USER_AGENT, "CiteTrustTrustScanner/0.2 (+https://github.com/KUSHALPURIRI7/citetrust-trust-scanner)");
 });
 
 test("rate limiting spaces requests to the same host", async () => {
@@ -184,7 +184,7 @@ test("CLI --min-score exit codes", async () => {
 test("CLI with no domain exits 2, --version prints version", async () => {
   assert.equal((await runCli([])).code, 2);
   const v = await runCli(["--version"]);
-  assert.equal(v.stdout.trim(), "0.1.0");
+  assert.equal(v.stdout.trim(), "0.2.0");
 });
 
 test("unreachable domain exits 3", async () => {

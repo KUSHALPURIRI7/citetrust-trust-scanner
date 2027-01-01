@@ -3,9 +3,10 @@
 import { htmlToText, extractTitle, extractLinks, looksLikeBlockPage, looksLikeNotFound, isLoginUrl } from "./html.js";
 import { robotsPolicy } from "./robots.js";
 import { SIGNALS, PATTERNS } from "./signals.js";
+import { detectTrustCenterFile } from "./trust-center-file.js";
 
-export const VERSION = "0.1.0";
-export const USER_AGENT = "CiteTrustTrustScanner/0.1 (+https://github.com/KUSHALPURIRI7/citetrust-trust-scanner)";
+export const VERSION = "0.2.0";
+export const USER_AGENT = "CiteTrustTrustScanner/0.2 (+https://github.com/KUSHALPURIRI7/citetrust-trust-scanner)";
 const UA_TOKEN = "citetrusttrustscanner";
 
 const PRIVACY_PATHS = ["/privacy", "/privacy-policy", "/legal/privacy-policy", "/legal/privacy", "/en/privacy", "/en/legal/privacy-policy", "/policies/privacy-policy"];
@@ -143,6 +144,7 @@ export async function scan(input, options = {}) {
       score: 0, maxScore: 12,
       signals: SIGNALS.map((s) => ({ id: s.id, label: s.label, pass: false, evidence: null, quote: null, fix: s.fix })),
       pagesChecked: [], notes, requests: f.count, scannedAt: new Date().toISOString(),
+      trustCenterFile: { path: "/.well-known/trust-center.json", found: false, scored: false, note: "Not checked because the homepage could not be loaded." },
     };
   }
   const homeUrl = home.url;
@@ -296,11 +298,15 @@ export async function scan(input, options = {}) {
   if (robotsSkipped.length) notes.push("Skipped " + robotsSkipped.length + " URL(s) disallowed by robots.txt.");
   if (!privacy) notes.push("No privacy policy page was found; text signals were checked on the pages that were reachable.");
 
+  // Bonus signal, reported separately and NOT counted in the 12-point score.
+  const trustCenterFile = await detectTrustCenterFile(f, base);
+
   return {
     tool: "citetrust-trust-scanner",
     version: VERSION,
     domain: bare,
     reachable: true,
+    trustCenterFile,
     homeUrl,
     score,
     maxScore: 12,

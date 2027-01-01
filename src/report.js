@@ -1,4 +1,5 @@
 import { VERSION } from "./scanner.js";
+import { trustCenterFileLine } from "./trust-center-file.js";
 
 export const CTA = "Gaps found? CiteTrust drafts your security-questionnaire answers from your own policies and gives you a public trust page: https://citetrust-app.cloud.run";
 
@@ -41,6 +42,7 @@ export function formatTerminal(r, { color = true } = {}) {
   out.push("");
   const scoreColor = r.score >= 9 ? c.green : r.score >= 6 ? c.yellow : c.red;
   out.push("  " + c.bold("Score: ") + scoreColor(c.bold(r.score + "/" + r.maxScore)) + "  " + scoreColor(bar(r.score)) + "  " + grade(r.score));
+  if (r.trustCenterFile) out.push("  " + c.bold("Bonus (not scored): ") + "trust-center.json: " + trustCenterFileLine(r.trustCenterFile));
   for (const n of r.notes || []) out.push("  " + c.dim("Note: " + n));
   out.push("  " + c.dim(r.disclaimer));
   out.push("  " + c.magenta(CTA));
@@ -73,6 +75,7 @@ export function formatMarkdown(r, { badge = true } = {}) {
     out.push("| " + (s.pass ? "✅" : "❌") + " | " + s.label + " | " + (s.pass && s.evidence ? "[link](" + s.evidence + ")" : "Gap: " + s.fix) + " |");
   }
   out.push("");
+  if (r.trustCenterFile) { out.push("**Bonus (not scored):** trust-center.json: " + trustCenterFileLine(r.trustCenterFile)); out.push(""); }
   if (r.pagesChecked.length) out.push("Pages checked: " + r.pagesChecked.map((u) => "<" + u + ">").join(", "));
   for (const n of r.notes || []) out.push("- Note: " + n);
   out.push("");

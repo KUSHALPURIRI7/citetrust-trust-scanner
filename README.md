@@ -13,7 +13,7 @@ Built by [Kushal Puri](https://github.com/KUSHALPURIRI7), founder of [CiteTrust]
 
 ## Demo
 
-Real output of `citetrust-trust-scanner github.com`, run on 1 Jan 2027 (colours omitted):
+Real output from v0.1.0 of `citetrust-trust-scanner github.com`, run on 1 Jan 2027 (colours omitted):
 
 ```text
 
@@ -109,7 +109,7 @@ jobs:
   trust-score:
     runs-on: ubuntu-latest
     steps:
-      - uses: KUSHALPURIRI7/citetrust-trust-scanner@v0.1.0
+      - uses: KUSHALPURIRI7/citetrust-trust-scanner@v0.2.0
         with:
           domain: example.com
           min-score: 8
@@ -146,11 +146,15 @@ These match the heuristic scoring rules of the Global SaaS Trust Readiness Repor
 
 The score is the number of signals present, from 0 to 12.
 
+### Bonus: trust-center.json (not scored)
+
+Since v0.2.0, the scanner also checks `/.well-known/trust-center.json`, the draft open standard for machine-readable trust center information ([specification](https://kushalpuriri7.github.io/trust-center-json-spec/)). It reports whether the file exists and has the required members, in the terminal, Markdown and JSON output (`trustCenterFile`). This bonus check does not change the 12-point score.
+
 ## Privacy and ethics
 
 - **Public pages only.** The scanner sends plain GET requests to public pages. It never logs in, never submits forms, and never tries to get past access controls or bot checks.
 - **robots.txt is respected.** Before fetching any URL it reads that host's robots.txt and skips disallowed paths, including after redirects. `Crawl-delay` is honoured.
-- **Rate limited.** Requests to the same host are spaced out (500 ms by default), with a clear User-Agent: `CiteTrustTrustScanner/0.1 (+https://github.com/KUSHALPURIRI7/citetrust-trust-scanner)`.
+- **Rate limited.** Requests to the same host are spaced out (500 ms by default), with a clear User-Agent: `CiteTrustTrustScanner/0.2 (+https://github.com/KUSHALPURIRI7/citetrust-trust-scanner)`.
 - **No data collection.** Results are printed to your terminal or job summary only. Nothing is sent to CiteTrust or anyone else.
 - **Not an audit.** This is an automated, point-in-time keyword and page check of public pages. It is not a security audit, certification or legal opinion. Please do not use it to shame individual companies; use it to find and fix gaps on sites you own or are responsible for.
 
