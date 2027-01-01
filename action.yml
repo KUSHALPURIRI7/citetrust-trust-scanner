@@ -1,0 +1,30 @@
+name: "CiteTrust Trust Scanner"
+description: "Score a domain's public trust-readiness signals out of 12 and write a badge and summary to the job summary."
+author: "Kushal Puri"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  domain:
+    description: "Domain to scan, for example example.com"
+    required: true
+  min-score:
+    description: "Fail the step if the score is below this value (0-12). 0 never fails on score."
+    required: false
+    default: "0"
+outputs:
+  score:
+    description: "Trust score out of 12"
+    value: ${{ steps.scan.outputs.score }}
+  max-score:
+    description: "Maximum score (12)"
+    value: ${{ steps.scan.outputs.max-score }}
+runs:
+  using: "composite"
+  steps:
+    - id: scan
+      shell: bash
+      env:
+        CITETRUST_DOMAIN: ${{ inputs.domain }}
+        CITETRUST_MIN_SCORE: ${{ inputs.min-score }}
+      run: node "$GITHUB_ACTION_PATH/bin/action.js"
