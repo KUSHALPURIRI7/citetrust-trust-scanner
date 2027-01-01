@@ -1,5 +1,7 @@
 # CiteTrust Trust Scanner
 
+> CiteTrust is a B2B app that drafts security-questionnaire answers from a company's own policies, with a citation behind every answer, and offers a public trust page. https://citetrust-app.cloud.run
+
 **Score any company's public trust-readiness signals out of 12, from the command line or in CI.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
